@@ -2,7 +2,7 @@
 
 ## Current phase
 
-**Phase 7 — Final release verification completed**
+**Deployment workflow repair — local verification completed; GitHub publication pending approval**
 
 ## Completed
 
@@ -73,6 +73,11 @@
 - Verified clean production-preview console and network behavior for the shell, Recruiter Mode, Terminal, MEMES_ARCHIVE, and Settings paths.
 - Verified the empty media archive: 7 configured folders, 0 media files, generated manifest valid.
 - Added release, deployment, and maintenance guidance to the public documentation.
+- Confirmed the failed GitHub Pages run `48179625641` failed during `actions/checkout@v4` before Node setup or site build because the repository uses SHA-256 object IDs.
+- Confirmed PR #6's `actions/checkout@v7` change resolves the checkout blocker: CI, CodeQL, dependency audit, and secret scanning passed on its head commit.
+- Pinned all GitHub Actions to verified release commit SHAs, including SHA-256-compatible checkout, Node 24-compatible runtimes, Pages actions, CodeQL, dependency review, artifact upload, and Gitleaks.
+- Updated CI, Pages, and security workflows to Node.js 24 LTS and removed invalid Dependabot labels that caused dependency-review failures.
+- Grouped compatible Dependabot minor and patch updates while leaving major updates for individual review.
 
 ## Verification
 
@@ -106,6 +111,11 @@
 - Responsive source review confirmed the `760px` compact layout, full-window application presentation, and mobile launcher rules; the available browser integration did not expose viewport emulation for an automated narrow-viewport run.
 - Static checks completed: JSON parsing, required-file verification, `git diff --check`, and a scan for unsafe dynamic execution/secrets.
 - `npm install` reported 6 dependency vulnerabilities: 3 moderate, 1 high, and 2 critical. Dependency remediation is reserved for the DevSecOps phase after reviewing the dependency tree.
+- After workflow repair, `npm ci` passed with the documented 6 development-toolchain vulnerabilities; `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, `npm run audit:production`, and `npm run validate:media` passed locally.
+- The Pages subpath build passed again with `VITE_BASE_PATH=/UndeadGoga.github.io/`; the root production build also passed and emitted root-relative assets.
+- Production preview smoke checks passed with HTTP 200 for the application and `robots.txt`, expected HTML markers, and generated asset paths.
+- Workflow YAML parsing and Prettier checks passed for all workflow and Dependabot files. `actionlint` is unavailable locally.
+- Full development audit still reports 6 findings: 3 moderate, 1 high, and 2 critical. The production-only audit reports 0 vulnerabilities.
 
 ## Known issues
 
@@ -115,6 +125,7 @@
 - The media archive currently contains no media files; all seven configured folders are empty and ready for owned/licensed uploads.
 - Development dependency remediation remains open because the available npm fix is a major Vitest/toolchain upgrade requiring compatibility review.
 - GitHub-hosted workflow execution is not available in this local environment; workflow behavior must be confirmed by GitHub after the changes are pushed by the repository owner.
+- The failed dependency-review check on PR #6 was caused by missing repository labels configured in Dependabot, not by the checkout change. The local configuration no longer requests those labels; GitHub must rerun the check after publication.
 - Narrow-viewport browser automation remains environment-limited because no local Chromium/Playwright executable or browser viewport-emulation control is available; the responsive branch was source-reviewed.
 
 ## Next actions
@@ -122,4 +133,33 @@
 1. Replace pending profile values only after the owner approves the public content.
 2. Add a reviewed PDF to `public/cv/` and set `cvAvailable` to `true` when approved.
 3. Add only owned/licensed media and verified research/project records when ready, then repeat the release checks.
-4. Review and schedule the major Vite/Vitest development-toolchain upgrade, then confirm workflows on GitHub Actions after the repository owner pushes.
+4. Publish the workflow repair after owner approval, then confirm CI, security, CodeQL, dependency review, and Pages deployment on GitHub Actions.
+5. Review the existing Dependabot PRs individually: adopt #1, #2, #3, #5, and #6 through the pinned workflow repair; defer #4, #7, #8, #9, and #10 until their major-version compatibility is reviewed and their checks are rerun.
+6. Review and schedule the major Vite/Vitest development-toolchain upgrade after the Pages repair is confirmed.
+
+## Deployment repair details
+
+### Workflow action pins
+
+- `actions/checkout` v7.0.1 — `3d3c42e5aac5ba805825da76410c181273ba90b1`
+- `actions/setup-node` v7.2.0 — `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`
+- `actions/upload-artifact` v7.0.2 — `cf430e030ddbb5b0abf93d22962f4752f3646cd9`
+- `actions/configure-pages` v6.0.0 — `45bfe0192ca1faeb007ade9deae92b16b8254a0d`
+- `actions/upload-pages-artifact` v5.0.0 — `fc324d3547104276b827a68afc52ff2a11cc49c9`
+- `actions/deploy-pages` v5.0.1 — `368f82528645a54fb793d4d04e342629a3f51346`
+- `github/codeql-action` v4.39.5 — `915412ff23e8b7659517e607487dbeae018f2934`
+- `actions/dependency-review-action` v5.0.1 — `bbc44d14a204704ccc493733616cd1e93a0321ec`
+- `gitleaks/gitleaks-action` v3.0.0 — `e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e`
+
+### Existing Dependabot PR recommendations
+
+- **PR #1 — deploy-pages v4 to v5:** adopt; the local Pages workflow uses the pinned v5.0.1 release.
+- **PR #2 — setup-node v4 to v7:** adopt; the local workflows use the pinned v7.2.0 release and Node.js 24.
+- **PR #3 — CodeQL v3 to v4:** adopt; the local CodeQL workflow uses the pinned v4.39.5 release.
+- **PR #4 — `@types/node` 22 to 26:** defer; this is a major type-definition update and should follow an explicit Node runtime/toolchain compatibility review.
+- **PR #5 — upload-artifact v4 to v7:** adopt; the local artifact uploads use the pinned v7.0.2 release.
+- **PR #6 — checkout v4 to v7:** adopt; it addresses the confirmed SHA-256 checkout failure and is included in the local repair.
+- **PR #7 — Vitest 2 to 5:** defer; this is a major test-toolchain upgrade and should be tested separately with the documented audit findings.
+- **PR #8 — ESLint 9 to 10:** defer; this is a major lint-toolchain upgrade requiring its own compatibility run.
+- **PR #9 — `@vitejs/plugin-react` 4 to 6:** defer; this is a major build-plugin upgrade and should be evaluated with the current Vite version before adoption.
+- **PR #10 — lucide-react 0 to 1:** defer; this is a major runtime dependency upgrade and should be reviewed for icon API and visual compatibility.

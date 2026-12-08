@@ -80,7 +80,7 @@ Deployment, content review, media archive, and security details are documented i
 
 ## Deployment
 
-The target is root-level GitHub Pages at `https://undeadgoga.github.io/`. The `Deploy to GitHub Pages` workflow builds with the Pages-provided base path and deploys through the official Pages artifact flow. No changes are pushed automatically by local development.
+The target is root-level GitHub Pages at `https://undeadgoga.github.io/`. The `Deploy to GitHub Pages` workflow runs on Node.js 24 LTS, builds with the Pages-provided base path, and deploys `dist/` through the official Pages artifact flow. Workflow actions are pinned to verified release commit SHAs. No changes are pushed automatically by local development.
 
 ## DevSecOps workflows
 

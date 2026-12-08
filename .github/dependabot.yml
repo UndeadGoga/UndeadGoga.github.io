@@ -5,15 +5,28 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
-    labels:
-      - dependencies
-      - javascript
+    groups:
+      npm-compatible-updates:
+        update-types:
+          - minor
+          - patch
+        exclude-patterns:
+          - "@types/node"
+      npm-typescript-tooling:
+        patterns:
+          - "@types/node"
+          - "typescript"
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: github-actions
     directory: /.github/workflows
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
-    labels:
-      - dependencies
-      - github-actions
+    groups:
+      github-actions-compatible-updates:
+        update-types:
+          - minor
+          - patch
