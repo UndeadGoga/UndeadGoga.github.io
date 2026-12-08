@@ -1,0 +1,24 @@
+:root {
+  color-scheme: dark;
+  --color-background: #070e18;
+  --color-desktop: #0b1522;
+  --color-window: #101e2d;
+  --color-panel: #14283a;
+  --color-panel-soft: #102333;
+  --color-border: #29475b;
+  --color-border-strong: #3e6a80;
+  --color-accent: #61d5e8;
+  --color-accent-muted: #2f8d9f;
+  --color-success: #54d69a;
+  --color-warning: #e8b45e;
+  --color-critical: #e76a6a;
+  --color-text-primary: #d8e5ed;
+  --color-text-secondary: #8299ac;
+  --color-text-dim: #5e7588;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-small: 3px;
+  --shadow-window: 0 18px 60px rgb(0 0 0 / 38%);
+  --focus-ring: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-accent);
+  --taskbar-height: 48px;
+}

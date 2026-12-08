@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>SENTINEL OS</title>
+  <rect width="64" height="64" fill="#070e18"/>
+  <path d="M32 7 52 15v15c0 13-8 22-20 27C20 52 12 43 12 30V15l20-8Z" fill="none" stroke="#61d5e8" stroke-width="3"/>
+  <path d="m21 32 7 7 15-16" fill="none" stroke="#54d69a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+</svg>
